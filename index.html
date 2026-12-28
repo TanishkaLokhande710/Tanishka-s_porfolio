@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tanishka Lokhande | Portfolio</title>
+
+    <meta name="description" content="Portfolio of Tanishka Lokhande, an AI and Data Science engineering student.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #0b0b14;
+            --surface: #12121f;
+            --surface2: #181727;
+            --text: #f5f2fa;
+            --muted: #aaa4b9;
+            --accent: #c5a4e8;
+            --border: rgba(197,164,232,0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 82% 8%, rgba(118,78,157,0.13), transparent 28rem),
+                var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 44px));
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,11,20,0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-inner {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 9px 17px;
+            color: var(--accent) !important;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 55px 0 85px;
+        }
+
+        .banner {
+            width: 100%;
+            max-height: 700x;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Space Grotesk", sans-serif;
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 75px);
+            letter-spacing: -3px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 650px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .button-primary {
+            background: var(--accent);
+            color: #171020;
+        }
+
+        .button-primary:hover {
+            background: #d7baf3;
+            transform: translateY(-3px);
+        }
+
+        .button-secondary {
+            color: var(--text);
+        }
+
+        .button-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .hero-photo-wrap {
+            position: relative;
+            width: min(100%, 310px);
+            justify-self: end;
+        }
+
+        .hero-photo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 15px -15px -15px 15px;
+            border: 1px solid var(--accent);
+            border-radius: 28px;
+        }
+
+        .hero-photo {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 28px;
+            border: 1px solid var(--border);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 78px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 4vw, 45px);
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+            margin-top: 12px;
+        }
+
+        .accent-text {
+            color: var(--accent);
+        }
+
+        /* ABOUT SECTION */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #1b192b, #11111e);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 32px;
+        }
+
+        .about-copy p {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .about-note {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: var(--surface);
+        }
+
+        .about-note h3 {
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .about-note p {
+            color: var(--muted);
+        }
+
+        .signature-line {
+            color: var(--accent) !important;
+            font-weight: 700;
+            margin-top: 22px;
+        }
+
+        /* EDUCATION */
+
+        .education-card {
+            max-width: 850px;
+        }
+
+        .edu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 23px;
+        }
+
+        .status {
+            background: rgba(197,164,232,0.08);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .edu-icon {
+            font-size: 28px;
+        }
+
+        .education-card h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .education-card h4 {
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .education-card > p {
+            color: var(--muted);
+        }
+
+        .edu-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 25px 0;
+        }
+
+        .edu-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .edu-detail small {
+            display: block;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .edu-detail span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* TECH STACK */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .skill-card {
+            min-height: 150px;
+            padding: 23px;
+            border-radius: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 35px rgba(167,123,212,0.16);
+        }
+
+        .skill-symbol {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            color: var(--accent);
+            background: rgba(197,164,232,0.1);
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .skill-card h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .learning-note {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* INTERESTS */
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .interest-card {
+            padding: 25px;
+        }
+
+        .interest-icon {
+            font-size: 25px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .interest-card h3 {
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .interest-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: linear-gradient(180deg, transparent, rgba(24,20,37,0.72));
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .contact-heading {
+            text-align: center;
+        }
+
+        .contact-heading .section-heading p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .contact-card {
+            display: block;
+            text-align: center;
+            padding: 29px 20px;
+            border-radius: 19px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            background: var(--surface2);
+        }
+
+        .contact-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            border-radius: 15px;
+            background: rgba(197,164,232,0.1);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .contact-card h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .contact-card span {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .back-top {
+            color: var(--accent);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero-content {
+                grid-template-columns: 1fr 0.65fr;
+                gap: 30px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid,
+            .interests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+                padding: 13px 0;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 28px 0 55px;
+            }
+
+            .banner {
+                max-height: 170px;
+                margin-bottom: 38px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .hero-photo-wrap {
+                width: min(68%, 245px);
+                justify-self: start;
+                margin: 10px 0 10px 12px;
+            }
+
+            section {
+                padding: 57px 0;
+            }
+
+            .panel {
+                padding: 23px;
+            }
+
+            .skills-grid,
+            .interests-grid,
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .skill-card {
+                min-height: 135px;
+                padding: 17px;
+            }
+
+            .contact-card {
+                padding: 22px 12px;
+            }
+
+            .edu-details {
+                gap: 16px 10px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 390px) {
+
+            .skills-grid,
+            .interests-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body id="home">
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container nav-inner">
+
+            <a href="#home" class="brand">
+                Tanishka<span>.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Tech Stack</a></li>
+                <li><a href="#interests">Interests</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Connect</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <header class="hero container">
+
+        <img
+            class="banner"
+            src="./tanishka's portfolio banner.png"
+            alt="Tanishka's portfolio banner"
+        >
+
+        <div class="hero-content">
+
+            <div>
+
+                <p class="eyebrow">AI & Data Science Student</p>
+
+                <h1>
+                    Hello, I'm <span>Tanishka.</span>
+                </h1>
+
+                <p class="hero-description">
+                    An engineering student exploring the world of technology,
+                    building new skills and bringing creativity into everything I do.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#contact" class="button button-primary">
+                        Get in touch ↗
+                    </a>
+
+                    <a href="#about" class="button button-secondary">
+                        Explore my portfolio
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-photo-wrap">
+
+                <img
+                    class="hero-photo"
+                    src="./my photo.png"
+                    alt="Portrait of Tanishka Lokhande"
+                >
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ABOUT ME -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">A little introduction</p>
+
+                <h2>
+                    About <span class="accent-text">Me</span>
+                </h2>
+
+            </div>
+
+            <div class="about-grid">
+
+                <div class="panel about-copy">
+
+                    <p>
+                        Hello! I'm Tanishka Shahaji Lokhande, a Second-Year
+                        Engineering student specialising in Artificial Intelligence
+                        and Data Science (AI & DS) at MET Institute of Engineering, Nashik.
+                    </p>
+
+                    <p>
+                        I'm passionate about exploring technology, understanding
+                        how things work and transforming ideas into meaningful
+                        solutions. I'm currently strengthening my foundation in
+                        programming, web development, data structures and
+                        artificial intelligence.
+                    </p>
+
+                    <p>
+                        I enjoy learning, collaborating and experimenting with
+                        new ideas. I believe some of the most interesting
+                        possibilities happen when technology meets creativity.
+                    </p>
+
+                </div>
+
+                <div class="panel about-note">
+
+                    <h3>
+                        Curious mind.
+                        <span class="accent-text">Creative approach.</span>
+                    </h3>
+
+                    <p>
+                        Beyond technology, I enjoy communication, content
+                        creation, anchoring and performing arts. These interests
+                        help me bring a people-focused perspective to the way
+                        I learn and create.
+                    </p>
+
+                    <p class="signature-line">
+                        Explore. Learn. Create. Make an impact.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">My learning journey</p>
+
+                <h2>Education</h2>
+
+            </div>
+
+            <div class="panel education-card">
+
+                <div class="edu-top">
+
+                    <span class="status">CURRENTLY PURSUING</span>
+
+                    <span class="edu-icon">✦</span>
+
+                </div>
+
+                <h3>Bachelor of Engineering</h3>
+
+                <h4>Artificial Intelligence & Data Science</h4>
+
+                <p>MET Institute of Engineering</p>
+
+                <p>Bhujbal Knowledge City, Nashik</p>
+
+                <hr class="edu-divider">
+
+                <div class="edu-details">
+
+                    <div class="edu-detail">
+                        <small>University</small>
+                        <span>Savitribai Phule Pune University</span>
+                    </div>
+
+                    <div class="edu-detail">
+                        <small>Academic Year</small>
+                        <span>Second Year</span>
+                    </div>
+
+                    <div class="edu-detail">
+                        <small>Specialisation</small>
+                        <span>AI & Data Science</span>
+                    </div>
+
+                    <div class="edu-detail">
+                        <small>Location</small>
+                        <span>Nashik, Maharashtra</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECH STACK -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Tools I'm exploring</p>
+
+                <h2>
+                    Tech <span class="accent-text">Stack</span>
+                </h2>
+
+                <p>
+                    A growing toolkit of technologies I'm learning and
+                    practising as I build my foundation in development.
+                </p>
+
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <span class="skill-symbol">HTML</span>
+                    <h3>HTML</h3>
+                    <p>Web structure · Learning</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-symbol">CSS</span>
+                    <h3>CSS</h3>
+                    <p>Web styling · Learning</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-symbol">Py</span>
+                    <h3>Python</h3>
+                    <p>Programming · Learning</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-symbol">C</span>
+                    <h3>C Programming</h3>
+                    <p>Programming fundamentals</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-symbol">SQL</span>
+                    <h3>SQL</h3>
+                    <p>Database fundamentals</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-symbol">B</span>
+                    <h3>Bootstrap</h3>
+                    <p>Frontend framework · Exploring</p>
+                </div>
+
+            </div>
+
+            <p class="learning-note">
+                This section reflects my current learning journey and will
+                grow as I gain more hands-on experience.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERESTS -->
+
+    <section id="interests">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Beyond the code</p>
+
+                <h2>
+                    What I <span class="accent-text">Bring</span>
+                </h2>
+
+                <p>
+                    A mix of interests that shapes how I think, communicate
+                    and approach new ideas.
+                </p>
+
+            </div>
+
+            <div class="interests-grid">
+
+                <div class="panel interest-card">
+
+                    <div class="interest-icon">⌘</div>
+
+                    <h3>Technology & Learning</h3>
+
+                    <p>
+                        Exploring programming, AI and digital tools while
+                        building a strong technical foundation.
+                    </p>
+
+                </div>
+
+                <div class="panel interest-card">
+
+                    <div class="interest-icon">✧</div>
+
+                    <h3>Creativity & Content</h3>
+
+                    <p>
+                        Enjoying creative thinking, content creation,
+                        editing and turning ideas into engaging experiences.
+                    </p>
+
+                </div>
+
+                <div class="panel interest-card">
+
+                    <div class="interest-icon">◎</div>
+
+                    <h3>Communication</h3>
+
+                    <p>
+                        Building confidence through anchoring, presenting,
+                        performing arts and collaborating with people.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+
+        <div class="container contact-heading">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">Have a conversation</p>
+
+                <h2>
+                    Let's <span class="accent-text">Connect</span>
+                </h2>
+
+                <p>
+                    Have an idea, an opportunity or simply want to connect?
+                    Feel free to reach out.
+                </p>
+
+            </div>
+
+            <div class="contact-grid">
+
+                <a
+                    class="contact-card"
+                    href="https://www.instagram.com/taanishka_710_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <div class="contact-icon">◎</div>
+
+                    <h3>Instagram</h3>
+
+                    <p>Connect with my creative side.</p>
+
+                    <span>Visit profile ↗</span>
+
+                </a>
+
+
+                <a
+                    class="contact-card"
+                    href="mailto:7tanishkalokhande@gmail.com"
+                >
+
+                    <div class="contact-icon">✉</div>
+
+                    <h3>Email</h3>
+
+                    <p>For queries and collaborations.</p>
+
+                    <span>Send an email ↗</span>
+
+                </a>
+
+
+                <a
+                    class="contact-card"
+                    href="https://www.linkedin.com/in/tanishka-lokhande-328b14441/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <div class="contact-icon">in</div>
+
+                    <h3>LinkedIn</h3>
+
+                    <p>Let's connect professionally.</p>
+
+                    <span>View profile ↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-inner">
+
+            <p>
+                © 2026 Tanishka Lokhande. Designed with curiosity and creativity.
+            </p>
+
+            <a href="#home" class="back-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
