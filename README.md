@@ -1,2 +1,2 @@
 # Tanishka-s_porfolio
-my first ever porfolio 
+Its my porfolio 
